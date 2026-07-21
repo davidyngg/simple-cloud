@@ -26,6 +26,6 @@ const recipients = [
         id: 1,
         upload_id: 0,
         email: users[1].email,
-        status: "Pending"
+        status: "pending"
     }
 ]
