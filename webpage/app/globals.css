@@ -25,7 +25,11 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.upload-button {
+/*
+ Buttons
+*/
+
+.action-button {
   color: #ffffff;
   padding: 0.7em 1.7em;
   font-size: 18px;
@@ -33,12 +37,46 @@ body {
   background: #783a3a;
   cursor: pointer;
   border: 1px solid #783a3a;
-  transition: all 0.3s;
+  transition: all 0.2s;
   box-shadow: 6px 6px 12px #542929, -6px -6px 12px #9c4b4b;
 }
 
-.upload-button:active {
+.action-button:active {
   color: #666;
-  box-shadow: inset 4px 4px 12px #773939, inset -4px -4px 12px #793b3b;
+  box-shadow: 4px 4px 12px #773939, -4px -4px 12px #793b3b;
 }
 
+.escape-button {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: #ffffff;
+  padding: 0.7em 1.7em;
+  font-size: 18px;
+  border-radius: 180px;
+  background: #783a3a;
+  cursor: pointer;
+  border: 1px solid #783a3a;
+  transition: all 0.2s;
+  box-shadow: 6px 6px 12px #542929, -6px -6px 12px #9c4b4b;
+}
+
+.escape-button:active {
+  color: #666;
+  box-shadow: 4px 4px 12px #773939, -4px -4px 12px #793b3b;
+}
+
+/* 
+stylized boxes 
+*/
+
+.login-modal-box {
+  position: relative;
+  width: calc(100vw / 3);
+  height: calc(100vh - 6rem);
+  padding: 2rem;
+  border-radius: 8px;
+  background: #783a3a;
+  transition: margin-right 2s ease-in;
+  box-shadow:  32px 32px 64px #542929, -32px -32px 64px #9c4b4b;
+}

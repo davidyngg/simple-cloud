@@ -3,6 +3,8 @@ const users = [
         id: 0,
         name: "host",
         email: "host@example.com",
+        // Storing plaintext password is obviously not secure at all. For demonstration purposes
+        password: "hostpassword",
     },
     {
         id: 1,
