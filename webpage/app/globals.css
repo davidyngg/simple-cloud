@@ -34,16 +34,16 @@ body {
   padding: 0.7em 1.7em;
   font-size: 18px;
   border-radius: 0.5em;
-  background: #783a3a;
+  background: linear-gradient(145deg, #803e3e, #6c3434);
   cursor: pointer;
   border: 1px solid #783a3a;
   transition: all 0.2s;
-  box-shadow: 6px 6px 12px #542929, -6px -6px 12px #9c4b4b;
+  box-shadow: 6px 6px 10px #623030, -6px -6px 10px #8e4444;
 }
 
 .action-button:active {
-  color: #666;
-  box-shadow: 4px 4px 12px #773939, -4px -4px 12px #793b3b;
+  color: #d4d4d4;
+  background: linear-gradient(145deg, #6c3434, #803e3e);
 }
 
 .escape-button {
@@ -54,16 +54,16 @@ body {
   padding: 0.7em 1.7em;
   font-size: 18px;
   border-radius: 180px;
-  background: #783a3a;
+  background: linear-gradient(145deg, #803e3e, #6c3434);
   cursor: pointer;
   border: 1px solid #783a3a;
   transition: all 0.2s;
-  box-shadow: 6px 6px 12px #542929, -6px -6px 12px #9c4b4b;
+  box-shadow: 6px 6px 10px #623030, -6px -6px 10px #8e4444;
 }
 
 .escape-button:active {
-  color: #666;
-  box-shadow: 4px 4px 12px #773939, -4px -4px 12px #793b3b;
+  color: #d4d4d4;
+  background: linear-gradient(145deg, #6c3434, #803e3e);
 }
 
 /* 
@@ -76,7 +76,7 @@ stylized boxes
   height: calc(100vh - 6rem);
   padding: 2rem;
   border-radius: 8px;
-  background: #783a3a;
+  background: linear-gradient(145deg, #803e3e, #6c3434);
   transition: margin-right 2s ease-in;
-  box-shadow:  32px 32px 64px #542929, -32px -32px 64px #9c4b4b;
+  box-shadow:  32px 32px 64px #623030, -32px -32px 64px #8e4444;
 }

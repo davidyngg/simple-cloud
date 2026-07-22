@@ -23,7 +23,7 @@ export default function Home() {
         <main className="flex flex-1 w-full max-w-3xl flex-col items-center gap-6 py-32 px-16 bg-[#783a3a] sm:items-start">
           <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
             <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-              Welcome to a pretty simple cloud file service.
+              A damn simple cloud file service.
             </h1>
             <p className="max-w-md text-lg leading-8">
               Share a file with up to 5 emails.
