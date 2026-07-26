@@ -1,20 +1,23 @@
-export type User = {
-  id: number;
+export type UserRecord = {
+  name: string;
+  email: string;
+  passwordHash: string;
+};
+
+export type UserPublic = {
   name: string;
   email: string;
 };
 
 export type Upload = {
-  id: number;
-  user_id: number;
+  host_email: string;
   filename: string;
-  size: bigint;
+  size: number;
   s3_key: string;
 };
 
 export type Recipient = {
-  id: number;
-  upload_id: number;
+  s3_key: number;
   email: string;
   status: "pending" | "sent" | "failed" ;
 };
