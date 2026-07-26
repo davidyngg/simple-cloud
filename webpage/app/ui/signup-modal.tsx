@@ -6,22 +6,57 @@ interface ModalProps {
 }
 
 export default function SignupModalBox({ onClose, onSignup }: ModalProps) {
-	return (
-  	<div className="fixed inset-0 z-50 flex justify-end p-12">
-    	<div className="modal-box">
-				<button
-					className="action-button button-round absolute top-6 right-6"
-					onClick={onClose}
-				>
-					X
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end p-12">
+      <div className="modal-box">
+        <button
+          className="action-button button-round absolute top-6 right-6"
+          onClick={onClose}
+        >
+          X
         </button>
-				<button
-				className="action-button absolute bottom-6 left-1/2 -translate-x-1/2"
-				onClick={onSignup}
-				>
-					Confirm
-				</button>
-			</div>
-		</div>
-	);
+				<h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+          Signup
+        </h1>
+        <form
+          className="modal-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onSignup();
+          }}
+        >
+          <div className="field">
+            <input
+              className="input-field"
+              type="text"
+              name="name"
+              placeholder="Name"
+            />
+          </div>
+          <div className="field">
+            <input
+              className="input-field"
+              type="email"
+              name="email"
+              placeholder="Email"
+            />
+          </div>
+          <div className="field">
+            <input
+              className="input-field"
+              type="password"
+              name="password"
+              placeholder="Password"
+            />
+          </div>
+          <button
+            className="action-button self-center"
+            type="submit"
+          >
+            Confirm
+          </button>
+        </form>
+      </div>
+    </div>
+  );
 }
