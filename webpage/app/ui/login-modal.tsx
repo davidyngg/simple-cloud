@@ -5,10 +5,10 @@ interface ModalProps {
 	onLogin: () => void;
 }
 
-export default function ModalBox({ onClose, onLogin}: ModalProps) {
+export default function LoginModalBox({onClose, onLogin}: ModalProps) {
 	return (
   	<div className="fixed inset-0 z-50 flex justify-end p-12">
-    	<div className="login-modal-box">
+    	<div className="modal-box">
 				<button
 					className="escape-button"
 					onClick={onClose}
