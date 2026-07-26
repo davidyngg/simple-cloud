@@ -7,20 +7,47 @@ interface ModalProps {
 
 export default function LoginModalBox({onClose, onLogin}: ModalProps) {
   return (
-    <div className="fixed inset-0 z-50 flex justify-end p-12">
-      <div className="modal-box">
+    <div className="fixed inset-0 z-50 flex justify-end p-12 pointer-events-none">
+      <div className="modal-box pointer-events-auto">
         <button
           className="action-button button-round absolute top-6 right-6"
           onClick={onClose}
         >
           X
         </button>
-        <button
-          className="action-button absolute bottom-6 left-1/2 -translate-x-1/2"
-          onClick={onLogin}
+				<h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+          Login
+        </h1>
+        <form
+          className="modal-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onLogin();
+          }}
         >
-          Confirm
-        </button>
+          <div className="field">
+            <input
+              className="input-field"
+              type="email"
+              name="email"
+              placeholder="Email"
+            />
+          </div>
+          <div className="field">
+            <input
+              className="input-field"
+              type="password"
+              name="password"
+              placeholder="Password"
+            />
+          </div>
+          <button
+            className="action-button self-center"
+            type="submit"
+          >
+            Confirm
+          </button>
+        </form>
       </div>
     </div>
   );

@@ -51,6 +51,7 @@ export default function Home() {
               if (loginOpen) {
                 setLoginOpen(false)
               } else {
+                setSignupOpen(false)
                 setLoginOpen(true);
               }
             }}
@@ -63,6 +64,7 @@ export default function Home() {
               if (signupOpen) {
                 setSignupOpen(false)
               } else {
+                setLoginOpen(false)
                 setSignupOpen(true);
               }
             }}
