@@ -14,6 +14,7 @@ export async function signup(prevState: AuthState, formData: FormData): Promise<
     const email = formData.get("email");
     const password = formData.get("password");
 
+    // Make sure fields are valid
     if (typeof name !== "string" || !name.trim()) {
         return { error: "Enter a valid name"};
     }
@@ -24,6 +25,7 @@ export async function signup(prevState: AuthState, formData: FormData): Promise<
         return { error: "Enter a password of 5+ characters"};
     }
 
+    // Hash the password for storage
     const passwordHash = await bcrypt.hash(password, 10);
 
     try {
@@ -36,4 +38,23 @@ export async function signup(prevState: AuthState, formData: FormData): Promise<
     }
 
     return { user: { name: name.trim(), email: email.toLowerCase() } };
+}
+
+export async function login(prevState: AuthState, formData: FormData): Promise<AuthState> {
+    const email = formData.get("email");
+    const password = formData.get("password");
+
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
+        return { error: "Enter your email and password" };
+    }
+
+    // Retreive user's information
+    const record = await getUserByEmail(email.toLowerCase());
+    const match = record && (await bcrypt.compare(password, record.passwordHash));
+
+    if (!match) {
+        return { error: "Invalid email or password" };
+    }
+
+    return { user: { name: record.name, email: record.email } };
 }
