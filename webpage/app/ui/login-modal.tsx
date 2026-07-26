@@ -10,7 +10,7 @@ export default function LoginModalBox({onClose, onLogin}: ModalProps) {
   	<div className="fixed inset-0 z-50 flex justify-end p-12">
     	<div className="modal-box">
 				<button
-					className="escape-button"
+					className="action-button button-round absolute top-6 right-6"
 					onClick={onClose}
 				>
 					X

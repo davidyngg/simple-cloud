@@ -46,28 +46,12 @@ body {
   background: linear-gradient(145deg, #6c3434, #803e3e);
 }
 
-.escape-button {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  color: #ffffff;
-  padding: 0.7em 1.7em;
-  font-size: 18px;
+.button-round {
   border-radius: 180px;
-  background: linear-gradient(145deg, #803e3e, #6c3434);
-  cursor: pointer;
-  border: 1px solid #783a3a;
-  transition: all 0.2s;
-  box-shadow: 6px 6px 10px #623030, -6px -6px 10px #8e4444;
-}
-
-.escape-button:active {
-  color: #d4d4d4;
-  background: linear-gradient(145deg, #6c3434, #803e3e);
 }
 
 /* 
-stylized boxes 
+ Stylized boxes 
 */
 
 .modal-box {
@@ -79,4 +63,13 @@ stylized boxes
   background: linear-gradient(145deg, #803e3e, #6c3434);
   transition: margin-right 2s ease-in;
   box-shadow:  32px 32px 64px #623030, -32px -32px 64px #8e4444;
+}
+
+/*
+ Textfields
+*/
+
+.modal-box-textfield {
+  position: relative;
+  
 }
