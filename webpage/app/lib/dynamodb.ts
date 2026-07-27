@@ -1,5 +1,5 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
-import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb"
+import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand } from "@aws-sdk/lib-dynamodb"
 import type { UserRecord, Upload, Recipient } from "./definitions";
 
 const USERS_TABLE = "Users"
@@ -41,6 +41,30 @@ export const createUploadRecord = async (upload: Upload) => {
     Item: upload,
   })
   await docClient.send(command);
+}
+
+export const getUploadsByEmail = async (email: string) => {
+  const command = new QueryCommand({
+    TableName: UPLOADS_TABLE,
+    KeyConditionExpression: "host_email = :email",
+    ExpressionAttributeValues: {
+      ":email": email,
+    },
+  })
+  const response = await docClient.send(command);
+  return (response.Items ?? []) as Upload[];
+}
+
+export const getRecipientsByKey = async (s3Key: string) => {
+  const command = new QueryCommand({
+    TableName: RECIPIENTS_TABLE,
+    KeyConditionExpression: "s3_key = :key",
+    ExpressionAttributeValues: {
+      ":key": s3Key,
+    },
+  })
+  const response = await docClient.send(command);
+  return (response.Items ?? []) as Recipient[];
 }
 
 export const addRecipients = async (s3Key: string, emails: string[]) => {

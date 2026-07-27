@@ -2,9 +2,10 @@
 
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
-import { createNewUser, getUserByEmail, createUploadRecord, addRecipients } from "./dynamodb";
+import { createNewUser, getUserByEmail, createUploadRecord, addRecipients, getUploadsByEmail, getRecipientsByKey } from "./dynamodb";
 import { createSession, destroySession, getSession } from "./session";
 import { createUploadUrl } from "./s3";
+import type { UploadSummary } from "./definitions";
 
 export type AuthState = {
   error?: string  // Emails already registered, wrong password, and etc.
@@ -88,7 +89,6 @@ export async function createUpload(formData: FormData): Promise<UploadState> {
 
   // Collect and validate recipient emails.
   const emails = ['recipient1', 'recipient2', 'recipient3', 'recipient4', 'recipient5']
-    .map((name) => formData.get(name)) // Read each field's VALUE from the form.
     .filter((e): e is string => typeof e === "string")
     .map((e) => e.trim().toLowerCase())
     .filter((e) => e.length > 0); // Dont accept empty fields.
@@ -115,4 +115,19 @@ export async function createUpload(formData: FormData): Promise<UploadState> {
   const url = await createUploadUrl(key, file.type);
 
   return { url, key };
+}
+
+export async function getMyUploads(): Promise<UploadSummary[]> {
+  const user = await getSession();
+  if (!user) {
+    return []; // Not logged in, nothing to show.
+  }
+  const uploads = await getUploadsByEmail(user.email);
+  // Attach each upload's recipient count (one Query per upload, fine at this scale).
+  return Promise.all(
+    uploads.map(async (upload) => ({
+      ...upload,
+      recipientCount: (await getRecipientsByKey(upload.s3_key)).length,
+    }))
+  );
 }

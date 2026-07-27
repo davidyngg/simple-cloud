@@ -16,6 +16,10 @@ export type Upload = {
   s3_key: string;
 };
 
+export type UploadSummary = Upload & {
+  recipientCount: number;
+};
+
 export type Recipient = {
   s3_key: string;
   email: string;
