@@ -17,7 +17,7 @@ export type Upload = {
 };
 
 export type Recipient = {
-  s3_key: number;
+  s3_key: string;
   email: string;
-  status: "pending" | "sent" | "failed" ;
+  status: "pending" | "sent" | "downloaded" | "failed";
 };
