@@ -88,6 +88,7 @@ export async function createUpload(formData: FormData): Promise<UploadState> {
 
   // Collect and validate recipient emails.
   const emails = ['recipient1', 'recipient2', 'recipient3', 'recipient4', 'recipient5']
+    .map((name) => formData.get(name)) // Read each field's VALUE from the form.
     .filter((e): e is string => typeof e === "string")
     .map((e) => e.trim().toLowerCase())
     .filter((e) => e.length > 0); // Dont accept empty fields.
@@ -99,7 +100,7 @@ export async function createUpload(formData: FormData): Promise<UploadState> {
     return { error: "Enter valid recipient emails" };
   }
 
-  // Make a unique S3 key and sanitize uploaded filenames.
+  // Make a unique S3 key and sanitize the filename.
   const key = `uploads/${crypto.randomUUID()}/${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
 
   await createUploadRecord({

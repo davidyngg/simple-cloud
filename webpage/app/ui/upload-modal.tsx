@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createUpload } from "../lib/actions";
 
 interface ModalProps {
   onClose: () => void;
@@ -8,6 +9,43 @@ interface ModalProps {
 
 export default function UploadModalBox({ onClose }: ModalProps) {
   const [fileName, setFileName] = useState("");
+  const [error, setError] = useState("");
+  const [isPending, setIsPending] = useState(false);
+
+  async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError("");
+    setIsPending(true);
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const file = formData.get("file") as File | null;
+
+      // Server validates, writes metadata, returns pre-signed URL.
+      const result = await createUpload(formData);
+      if (result.error || !result.url || !file) {
+        setError(result.error ?? "Choose a file to upload");
+        return;
+      }
+
+      // PUT the file straight to S3.
+      const put = await fetch(result.url, {
+        method: "PUT",
+        body: file,
+        headers: { "Content-Type": file.type },
+      });
+      if (!put.ok) {
+        setError("Upload to storage failed");
+        return;
+      }
+
+      onClose();
+    } catch {
+      setError("Something went wrong, try again");
+    } finally {
+      setIsPending(false);
+    }
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end p-12 pointer-events-none">
@@ -40,7 +78,7 @@ export default function UploadModalBox({ onClose }: ModalProps) {
         <p className="relative max-w-md text-lg leading-8 mt-6">
           Enter recipient emails:
         </p>
-        <form className="flex flex-col gap-6 mt-4">
+        <form id="upload-form" className="flex flex-col gap-6 mt-4" onSubmit={handleSubmit}>
             <div className="field">
               <input
                 className="input-field"
@@ -81,11 +119,15 @@ export default function UploadModalBox({ onClose }: ModalProps) {
                 placeholder="Recipient 5"
               />
             </div>
+            {error && (
+              <p className="text-red-400 text-sm self-center">{error}</p>
+            )}
             <button
-              className="action-button self-center"
+              className="action-button self-center top-12"
               type="submit"
+              disabled={isPending}
             >
-              Confirm
+              {isPending ? "..." : "Confirm"}
             </button>
         </form>
       </div>
