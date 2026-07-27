@@ -2,8 +2,9 @@
 
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
-import { createNewUser, getUserByEmail } from "./dynamodb";
-import { createSession, destroySession } from "./session";
+import { createNewUser, getUserByEmail, createUploadRecord, addRecipients } from "./dynamodb";
+import { createSession, destroySession, getSession } from "./session";
+import { createUploadUrl } from "./s3";
 
 export type AuthState = {
   error?: string  // Emails already registered, wrong password, and etc.
@@ -65,4 +66,52 @@ export async function login(prevState: AuthState, formData: FormData): Promise<A
 export async function logout() {
   await destroySession();
   redirect("/");
+}
+
+export type UploadState = {
+    error?: string
+    url?: string      // Pre-signed PUT URL for the browser.
+    key?: string      // The s3-key, in case the client wants it.
+};
+
+export async function createUpload(formData: FormData): Promise<UploadState> {
+  const user = await getSession();
+  if (!user) {
+    return { error: "You must be logged in to upload" };
+  }
+
+  // Validate the file.
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) {
+    return { error: "Choose a file to upload" };
+  }
+
+  // Collect and validate recipient emails.
+  const emails = ['recipient1', 'recipient2', 'recipient3', 'recipient4', 'recipient5']
+    .filter((e): e is string => typeof e === "string")
+    .map((e) => e.trim().toLowerCase())
+    .filter((e) => e.length > 0); // Dont accept empty fields.
+
+  if (emails.length === 0) {
+    return { error: "Enter at least one recipient email" };
+  }
+  if (emails.some((e) => !e.includes("@"))) {
+    return { error: "Enter valid recipient emails" };
+  }
+
+  // Make a unique S3 key and sanitize uploaded filenames.
+  const key = `uploads/${crypto.randomUUID()}/${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+
+  await createUploadRecord({
+    host_email: user.email,
+    filename: file.name,
+    size: file.size,
+    s3_key: key,
+  });
+  await addRecipients(key, emails);
+
+  // Give the browser a pre-signed URL so it can PUT the file straight to S3.
+  const url = await createUploadUrl(key, file.type);
+
+  return { url, key };
 }
