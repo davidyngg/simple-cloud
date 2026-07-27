@@ -3,7 +3,7 @@
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { createNewUser, getUserByEmail } from "./dynamodb";
-import { createSession } from "./session";
+import { createSession, destroySession } from "./session";
 
 export type AuthState = {
     error?: string  // Emails already registered, wrong password, and etc.
@@ -60,4 +60,9 @@ export async function login(prevState: AuthState, formData: FormData): Promise<A
 
     await createSession({ name: record.name, email: record.email });
     redirect("/home");
+}
+
+export async function logout() {
+    await destroySession();
+    redirect("/");
 }

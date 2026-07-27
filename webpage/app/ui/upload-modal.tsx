@@ -1,10 +1,14 @@
 "use client";
 
+import { useState } from "react";
+
 interface ModalProps {
   onClose: () => void;
 }
 
 export default function UploadModalBox({ onClose }: ModalProps) {
+  const [fileName, setFileName] = useState("");
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end p-12 pointer-events-none">
       <div className="modal-box pointer-events-auto">
@@ -18,9 +22,20 @@ export default function UploadModalBox({ onClose }: ModalProps) {
           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             Upload File
           </h1>
-          <button className="action-button relative mt-12">
-            Choose File
-          </button>
+          <input
+          id="file-upload"
+          type="file"
+          name="file"
+          form="upload-form"
+          className="hidden"
+          onChange={(e) => setFileName(e.target.files?.[0]?.name ?? "")}
+          />
+          <div className="mt-12 flex items-center gap-4">
+            <label htmlFor="file-upload" className="action-button">
+              Choose File
+            </label>
+            {fileName && <p className="text-sm truncate min-w-0"><b>File: </b>{fileName}</p>}
+          </div>
         </div>
         <p className="relative max-w-md text-lg leading-8 mt-6">
           Enter recipient emails:

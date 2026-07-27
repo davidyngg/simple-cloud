@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { logout } from "../lib/actions";
 import type { UserPublic } from "../lib/definitions";
 import UploadModalBox from "./upload-modal";
 import StatusModalBox from "./status-modal";
@@ -26,8 +27,14 @@ export default function HomeMenu({ user }: { user: UserPublic }) {
               Welcome, {user.name}!
             </h1>
             <p className="max-w-md text-lg leading-8">
-              You are logged in as {user.email}.
+              You are logged in as <b>{user.email}</b>
             </p>
+            <button
+              className="text-sm underline cursor-pointer -mt-4"
+              onClick={() => logout()}
+            >
+              Log out
+            </button>
           </div>
           <button
             className="action-button"
