@@ -5,31 +5,21 @@ import LoginModalBox from "./ui/login-modal"
 import SignupModalBox from "./ui/signup-modal";
 
 export default function Home() {
-  const [loggedIn, setLoggedIn] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
-  const [signedUp, setSignedUp] = useState(false);
   const [signupOpen, setSignupOpen] = useState(false);
 
 
   return (
     <>
-    {!loggedIn && loginOpen && (
+    {loginOpen && (
       <LoginModalBox
         onClose={() => setLoginOpen(false)}
-        onLogin={() => {
-          setLoggedIn(true);
-          setLoginOpen(false);
-        }}
       />
     )}
 
-    {!signedUp && signupOpen && (
+    {signupOpen && (
       <SignupModalBox
         onClose={() => setSignupOpen(false)}
-        onSignup={() => {
-          setSignedUp(true);
-          setSignupOpen(false);
-        }}
       />
     )}
 

@@ -12,9 +12,11 @@
     "@aws-sdk/client-dynamodb": "^3.1095.0",
     "@aws-sdk/lib-dynamodb": "^3.1095.0",
     "bcryptjs": "^3.0.3",
+    "jose": "^6.2.4",
     "next": "^16.2.10",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

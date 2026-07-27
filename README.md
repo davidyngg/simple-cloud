@@ -92,3 +92,5 @@
 
     Want me to write these two changes into the files and do the modal wiring, or are you taking it from here?
     </details>
+
+- https://nextjs.org/docs/app/guides/authentication    

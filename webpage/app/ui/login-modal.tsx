@@ -1,23 +1,16 @@
 "use client";
 
-import React, { useActionState, useEffect } from "react"
+import React, { useActionState } from "react"
 import { login, type AuthState } from "../lib/actions"
 
 interface ModalProps {
   onClose: () => void;
-  onLogin: () => void;
 }
 
 const initialState: AuthState = {};
 
-export default function LoginModalBox({onClose, onLogin}: ModalProps) {
+export default function LoginModalBox({onClose}: ModalProps) {
   const [state, formAction, isPending] = useActionState(login, initialState);
-
-  useEffect(() => {
-    if (state.user) {
-      onLogin();
-    }
-  }, [state.user, onLogin]);
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end p-12 pointer-events-none">

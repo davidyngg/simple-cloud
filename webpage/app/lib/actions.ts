@@ -1,12 +1,12 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { redirect } from "next/navigation";
 import { createNewUser, getUserByEmail } from "./dynamodb";
-import type { UserPublic } from "./definitions";
+import { createSession } from "./session";
 
 export type AuthState = {
     error?: string  // Emails already registered, wrong password, and etc.
-    user?: UserPublic
 };
 
 export async function signup(prevState: AuthState, formData: FormData): Promise<AuthState> {
@@ -37,7 +37,9 @@ export async function signup(prevState: AuthState, formData: FormData): Promise<
         throw err;
     }
 
-    return { user: { name: name.trim(), email: email.toLowerCase() } };
+    // Log the new user in and send them home.
+    await createSession({ name: name.trim(), email: email.toLowerCase() });
+    redirect("/home");
 }
 
 export async function login(prevState: AuthState, formData: FormData): Promise<AuthState> {
@@ -56,5 +58,6 @@ export async function login(prevState: AuthState, formData: FormData): Promise<A
         return { error: "Invalid email or password" };
     }
 
-    return { user: { name: record.name, email: record.email } };
+    await createSession({ name: record.name, email: record.email });
+    redirect("/home");
 }
