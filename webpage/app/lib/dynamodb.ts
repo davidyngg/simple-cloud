@@ -19,13 +19,9 @@ export const createNewUser = async (userName: string, email: string, passwordHas
             passwordHash: passwordHash,
         },
     })
-    try { 
-      const response = await docClient.send(command);
-      console.log(response);
-      return response
-   } catch (error) {
-    return "Email already registered"
-   }
+    const response = await docClient.send(command);
+    console.log(response);
+    return response
 }
 
 export const getUserByEmail = async (email: string) => {

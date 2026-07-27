@@ -5,7 +5,7 @@ import { createNewUser, getUserByEmail } from "./dynamodb";
 import type { UserPublic } from "./definitions";
 
 export type AuthState = {
-    error?: String  // Emails already registered, wrong password, and etc.
+    error?: string  // Emails already registered, wrong password, and etc.
     user?: UserPublic
 };
 
