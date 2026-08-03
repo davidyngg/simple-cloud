@@ -1,6 +1,6 @@
 "use server";
 
-import bcrypt from "bcryptjs";
+import argon2id from "argon2";
 import { redirect } from "next/navigation";
 import { createNewUser, getUserByEmail, createUploadRecord, addRecipients, getUploadsByEmail, getRecipientsByKey } from "./dynamodb";
 import { createSession, destroySession, getSession } from "./session";
@@ -28,7 +28,7 @@ export async function signup(prevState: AuthState, formData: FormData): Promise<
   }
 
   // Hash the password for storage
-  const passwordHash = await bcrypt.hash(password, 10);
+  const passwordHash = await argon2id.hash(password)
 
   try {
     await createNewUser(name.trim(), email.toLowerCase(), passwordHash);
@@ -54,7 +54,7 @@ export async function login(prevState: AuthState, formData: FormData): Promise<A
 
   // Retreive user's information
   const record = await getUserByEmail(email.toLowerCase());
-  const match = record && (await bcrypt.compare(password, record.passwordHash));
+  const match = record && (await argon2id.verify(record.passwordHash, password));
 
   if (!match) {
     return { error: "Invalid email or password" };

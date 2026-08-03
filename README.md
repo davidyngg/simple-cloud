@@ -93,4 +93,6 @@
     Want me to write these two changes into the files and do the modal wiring, or are you taking it from here?
     </details>
 
-- https://nextjs.org/docs/app/guides/authentication    
+- https://nextjs.org/docs/app/guides/authentication
+- https://ssojet.com/hashing/argon2-in-nodejs#hashing-passwords
+- https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#argon2id
