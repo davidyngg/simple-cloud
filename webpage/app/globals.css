@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+ Buttons
+*/
+
+.action-button {
+  color: #ffffff;
+  padding: 0.7em 1.7em;
+  font-size: 18px;
+  border-radius: 0.5em;
+  background: linear-gradient(145deg, #803e3e, #6c3434);
+  cursor: pointer;
+  border: 1px solid #783a3a;
+  transition: all 0.2s;
+  box-shadow: 6px 6px 10px #623030, -6px -6px 10px #8e4444;
+}
+
+.action-button:active {
+  color: #d4d4d4;
+  background: linear-gradient(145deg, #6c3434, #803e3e);
+}
+
+.button-round {
+  border-radius: 180px;
+}
+
+/* 
+ Stylized boxes 
+*/
+
+.modal-box {
+  position: relative;
+  width: calc(100vw / 3);
+  height: calc(100vh - 6rem);
+  padding: 2rem;
+  border-radius: 0.5em;
+  background: linear-gradient(145deg, #803e3e, #6c3434);
+  transition: margin-right 2s ease-in;
+  box-shadow:  32px 32px 64px #623030, -32px -32px 64px #8e4444;
+}
+
+/*
+ Input Field
+*/
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border-radius: 25px;
+  padding: 0.6em;
+  border: none;
+  outline: none;
+  color: white;
+  background-color: #803e3e;
+  box-shadow: inset 2px 5px 10px #5c2d2d, inset -2px -5px 10px #a44f4f;
+}
+
+.input-field {
+  background: none;
+  border: none;
+  outline: none;
+  padding-left: 0.5em;
+  width: 100%;
+  color: #ffffff;
+}
+
+.input-field::placeholder {
+  color: #d3d3d3
+}
+
+.input-field:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #803e3e inset;
+  -webkit-text-fill-color: white;
+}
+
+/*
+ Forms
+*/
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  margin-top: 4rem;
+}
