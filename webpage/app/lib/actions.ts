@@ -89,9 +89,10 @@ export async function createUpload(formData: FormData): Promise<UploadState> {
 
   // Collect and validate recipient emails.
   const emails = ['recipient1', 'recipient2', 'recipient3', 'recipient4', 'recipient5']
-    .filter((e): e is string => typeof e === "string")
-    .map((e) => e.trim().toLowerCase())
-    .filter((e) => e.length > 0); // Dont accept empty fields.
+    .map((name) => formData.get(name))
+    .filter((email): email is string => typeof email === "string")
+    .map((email) => email.trim().toLowerCase())
+    .filter((email) => email.length > 0);
 
   if (emails.length === 0) {
     return { error: "Enter at least one recipient email" };
