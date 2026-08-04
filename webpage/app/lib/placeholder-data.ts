@@ -25,6 +25,7 @@ const recipients = [
     s3_key: "uploads/0/unique-key.txt",
     email: users[1].email,
     status: "pending",
+    token: "unique-download-token",
     host_name: users[0].name,
     host_email: users[0].email,
     filename: "host-file.txt",

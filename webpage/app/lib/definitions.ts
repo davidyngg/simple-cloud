@@ -24,6 +24,7 @@ export type Recipient = {
   s3_key: string;
   email: string;
   status: "pending" | "sent" | "downloaded" | "failed";
+  token: string;
   host_name: string;
   host_email: string;
   filename: string;

@@ -1,5 +1,5 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
-import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand } from "@aws-sdk/lib-dynamodb"
+import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, ScanCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb"
 import type { UserRecord, Upload, Recipient } from "./definitions";
 
 const USERS_TABLE = "Users"
@@ -67,13 +67,14 @@ export const getRecipientsByKey = async (s3Key: string) => {
   return (response.Items ?? []) as Recipient[];
 }
 
-export const addRecipients = async (s3Key: string, emails: string[], meta: Omit<Recipient, "s3_key" | "email" | "status">) => {
+export const addRecipients = async (s3Key: string, emails: string[], meta: Omit<Recipient, "s3_key" | "email" | "status" | "token">) => {
   await Promise.all(
     emails.map((email) => {
       const recipient: Recipient = {
         s3_key: s3Key,
         email: email,
         status: "pending",
+        token: crypto.randomUUID(),
         ...meta,
       }
       const command = new PutCommand({
@@ -83,4 +84,27 @@ export const addRecipients = async (s3Key: string, emails: string[], meta: Omit<
       return docClient.send(command);
     })
   );
+}
+
+export const getRecipientByToken = async (token: string) => {
+  const command = new ScanCommand({
+    TableName: RECIPIENTS_TABLE,
+    // "token" is a reserved word in DynamoDB, so it needs an alias.
+    FilterExpression: "#token = :token",
+    ExpressionAttributeNames: { "#token": "token" },
+    ExpressionAttributeValues: { ":token": token },
+  })
+  const response = await docClient.send(command);
+  return (response.Items ?? [])[0] as Recipient | undefined;
+}
+
+export const updateRecipientStatus = async (s3Key: string, email: string, status: Recipient["status"]) => {
+  const command = new UpdateCommand({
+    TableName: RECIPIENTS_TABLE,
+    Key: { s3_key: s3Key, email: email },
+    UpdateExpression: "SET #status = :status",
+    ExpressionAttributeNames: { "#status": "status" },
+    ExpressionAttributeValues: { ":status": status },
+  })
+  await docClient.send(command);
 }
