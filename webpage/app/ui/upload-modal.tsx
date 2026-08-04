@@ -1,16 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createUpload } from "../lib/actions";
 
 interface ModalProps {
   onClose: () => void;
+  onUploaded: () => void;
 }
 
-export default function UploadModalBox({ onClose }: ModalProps) {
+export default function UploadModalBox({ onClose, onUploaded }: ModalProps) {
   const [fileName, setFileName] = useState("");
   const [error, setError] = useState("");
   const [isPending, setIsPending] = useState(false);
+  const [uploaded, setUploaded] = useState(false);
+
+  // After a successful upload, show the success screen, then move on.
+  useEffect(() => {
+    if (!uploaded) return;
+    const timer = setTimeout(onUploaded, 3000);
+    return () => clearTimeout(timer);
+  }, [uploaded, onUploaded]);
 
   async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -48,6 +57,29 @@ export default function UploadModalBox({ onClose }: ModalProps) {
     }
   }
 
+  if (uploaded) {
+    return (
+      <div className="fixed inset-0 z-50 flex justify-end p-12 pointer-events-none">
+        <div className="modal-box pointer-events-auto">
+          <button
+            className="action-button button-round absolute top-6 right-6"
+            onClick={onClose}
+          >
+            X
+          </button>
+          <div className="flex flex-col items-center gap-4 mt-16 text-center">
+            <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+              Upload successful!
+            </h1>
+            <p className="max-w-md text-lg leading-8">
+              Your recipients will receive an email with a download link.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end p-12 pointer-events-none">
       <div className="modal-box pointer-events-auto">
@@ -79,7 +111,7 @@ export default function UploadModalBox({ onClose }: ModalProps) {
         <p className="relative max-w-md text-lg leading-8 mt-6">
           Enter recipient emails:
         </p>
-        <form id="upload-form" className="flex flex-col gap-6 mt-4" onSubmit={handleSubmit}>
+        <form id="upload-form" className="flex flex-col gap-6 mt-4" onSubmit={handleSubmit} autoComplete="off">
             <div className="field">
               <input
                 className="input-field"
