@@ -97,4 +97,3 @@
 - https://ssojet.com/hashing/argon2-in-nodejs#hashing-passwords
 - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#argon2id
 - https://repost.aws/knowledge-center/lambda-send-email-ses
-- https://makaidivyaswor.medium.com/sending-emails-with-nextjs-and-amazon-simple-email-services-ses-8e4e10d1d397

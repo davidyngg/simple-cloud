@@ -29,11 +29,22 @@ export default function UploadModalBox({ onClose, onUploaded }: ModalProps) {
     try {
       const formData = new FormData(e.currentTarget);
       const file = formData.get("file") as File | null;
+      if (!file || file.size === 0) {
+        setError("Choose a file to upload");
+        return;
+      }
+
+      // File data should not be sent through server action or large uploads
+      // will fail, so only send the meta data.
+      formData.delete("file");  // Remove the large file from form.
+      formData.set("filename", file.name);
+      formData.set("size", String(file.size));
+      formData.set("contentType", file.type || "application/octet-stream");
 
       // Server validates, writes metadata, returns pre-signed URL.
       const result = await createUpload(formData);
-      if (result.error || !result.url || !result.key || !file) {
-        setError(result.error ?? "Choose a file to upload");
+      if (result.error || !result.url || !result.key) {
+        setError(result.error ?? "Something went wrong, try again");
         return;
       }
 
@@ -41,7 +52,7 @@ export default function UploadModalBox({ onClose, onUploaded }: ModalProps) {
       const put = await fetch(result.url, {
         method: "PUT",
         body: file,
-        headers: { "Content-Type": file.type },
+        headers: { "Content-Type": file.type || "application/octet-stream" },
       });
       if (!put.ok) {
         setError("Upload to storage failed");
@@ -49,7 +60,7 @@ export default function UploadModalBox({ onClose, onUploaded }: ModalProps) {
       }
 
       // The S3 event fires the Lambda, which emails the recipients.
-      onClose();
+      setUploaded(true);
     } catch {
       setError("Something went wrong, try again");
     } finally {

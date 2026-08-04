@@ -81,9 +81,11 @@ export async function createUpload(formData: FormData): Promise<UploadState> {
     return { error: "You must be logged in to upload" };
   }
 
-  // Validate the file.
-  const file = formData.get("file");
-  if (!(file instanceof File) || file.size === 0) {
+  const filename = formData.get("filename");
+  const size = Number(formData.get("size"));
+  const rawType = formData.get("contentType");
+  const contentType = (typeof rawType === "string" && rawType) || "application/octet-stream";
+  if (typeof filename !== "string" || !filename.trim() || !Number.isFinite(size) || size <= 0) {
     return { error: "Choose a file to upload" };
   }
 
@@ -102,23 +104,24 @@ export async function createUpload(formData: FormData): Promise<UploadState> {
   }
 
   // Make a unique S3 key and sanitize the filename.
-  const key = `uploads/${crypto.randomUUID()}/${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+  const key = `uploads/${crypto.randomUUID()}/${filename.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
 
   await createUploadRecord({
     host_email: user.email,
-    filename: file.name,
-    size: file.size,
+    filename: filename,
+    size: size,
     s3_key: key,
   });
   await addRecipients(key, emails, {
     host_name: user.name,
     host_email: user.email,
-    filename: file.name,
-    size: file.size,
+    filename: filename,
+    size: size,
   });
 
-  // Give the browser a pre-signed URL so it can PUT the file straight to S3.
-  const url = await createUploadUrl(key, file.type);
+  // Give the browser a pre-signed URL so it can PUT the file straight to S3
+  // and not fail on larger file uploads.
+  const url = await createUploadUrl(key, contentType);
 
   return { url, key };
 }
