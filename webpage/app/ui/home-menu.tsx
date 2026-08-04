@@ -13,7 +13,13 @@ export default function HomeMenu({ user }: { user: UserPublic }) {
   return (
     <>
       {uploadOpen && (
-        <UploadModalBox onClose={() => setUploadOpen(false)} />
+        <UploadModalBox
+          onClose={() => setUploadOpen(false)}
+          onUploaded={() => {
+            setUploadOpen(false);
+            setStatusOpen(true);
+          }}
+        />
       )}
 
       {statusOpen && (
