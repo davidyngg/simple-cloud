@@ -110,7 +110,12 @@ export async function createUpload(formData: FormData): Promise<UploadState> {
     size: file.size,
     s3_key: key,
   });
-  await addRecipients(key, emails);
+  await addRecipients(key, emails, {
+    host_name: user.name,
+    host_email: user.email,
+    filename: file.name,
+    size: file.size,
+  });
 
   // Give the browser a pre-signed URL so it can PUT the file straight to S3.
   const url = await createUploadUrl(key, file.type);
