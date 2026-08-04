@@ -23,7 +23,7 @@ export default function UploadModalBox({ onClose }: ModalProps) {
 
       // Server validates, writes metadata, returns pre-signed URL.
       const result = await createUpload(formData);
-      if (result.error || !result.url || !file) {
+      if (result.error || !result.url || !result.key || !file) {
         setError(result.error ?? "Choose a file to upload");
         return;
       }
@@ -39,6 +39,7 @@ export default function UploadModalBox({ onClose }: ModalProps) {
         return;
       }
 
+      // The S3 event fires the Lambda, which emails the recipients.
       onClose();
     } catch {
       setError("Something went wrong, try again");

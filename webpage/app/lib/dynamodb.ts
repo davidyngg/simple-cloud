@@ -67,13 +67,14 @@ export const getRecipientsByKey = async (s3Key: string) => {
   return (response.Items ?? []) as Recipient[];
 }
 
-export const addRecipients = async (s3Key: string, emails: string[]) => {
+export const addRecipients = async (s3Key: string, emails: string[], meta: Omit<Recipient, "s3_key" | "email" | "status">) => {
   await Promise.all(
     emails.map((email) => {
       const recipient: Recipient = {
         s3_key: s3Key,
         email: email,
         status: "pending",
+        ...meta,
       }
       const command = new PutCommand({
         TableName: RECIPIENTS_TABLE,
