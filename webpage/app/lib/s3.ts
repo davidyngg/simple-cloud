@@ -1,4 +1,4 @@
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 const s3 = new S3Client({
@@ -13,4 +13,13 @@ export async function createUploadUrl(key: string, contentType: string) {
     ContentType: contentType,
   });
   return getSignedUrl(s3, command, { expiresIn: 300 }); // valid for 5 minutes
+}
+
+export async function createDownloadUrl(key: string, filename: string) {
+  const command = new GetObjectCommand({
+    Bucket: BUCKET,
+    Key: key,
+    ResponseContentDisposition: `attachment; filename="${filename.replace(/"/g, "")}"`,
+  });
+  return getSignedUrl(s3, command, { expiresIn: 60 * 60 * 24 * 7 }); // 7 days = SigV4 max
 }
