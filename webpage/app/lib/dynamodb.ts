@@ -1,5 +1,5 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
-import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, ScanCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb"
+import { DynamoDBDocumentClient, DeleteCommand, GetCommand, PutCommand, QueryCommand, ScanCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb"
 import type { UserRecord, Upload, Recipient } from "./definitions";
 
 const USERS_TABLE = "Users"
@@ -59,6 +59,8 @@ export const getRecipientsByKey = async (s3Key: string) => {
   const command = new QueryCommand({
     TableName: RECIPIENTS_TABLE,
     KeyConditionExpression: "s3_key = :key",
+    // The download route reads statuses immediately after writing one.
+    ConsistentRead: true,
     ExpressionAttributeValues: {
       ":key": s3Key,
     },
@@ -107,4 +109,15 @@ export const updateRecipientStatus = async (s3Key: string, email: string, status
     ExpressionAttributeValues: { ":status": status },
   })
   await docClient.send(command);
+}
+
+// Removes the Uploads row and every Recipients row for an upload.
+export const deleteUploadRecords = async (hostEmail: string, s3Key: string, recipientEmails: string[]) => {
+  const commands = [
+    new DeleteCommand({ TableName: UPLOADS_TABLE, Key: { host_email: hostEmail, s3_key: s3Key } }),
+    ...recipientEmails.map(
+      (email) => new DeleteCommand({ TableName: RECIPIENTS_TABLE, Key: { s3_key: s3Key, email: email } })
+    ),
+  ];
+  await Promise.all(commands.map((command) => docClient.send(command)));
 }

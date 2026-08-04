@@ -50,7 +50,7 @@ export default function StatusModalBox({ onClose }: ModalProps) {
                   onClick={() => {
                   }}
                 >
-                  {upload.filename}   [{formatSize(upload.size)}] {" "}
+                  [{upload.filename}] {" "}
                   [{upload.recipientCount}{" "}
                   {upload.recipientCount === 1 ? "recipient" : "recipients"}]
                 </button>

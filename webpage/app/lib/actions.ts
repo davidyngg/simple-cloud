@@ -40,8 +40,8 @@ export async function signup(prevState: AuthState, formData: FormData): Promise<
   }
 
   // Log the new user in and send them home.
-  await createSession({ name: name.trim(), email: email.toLowerCase() });
-  redirect("/home");
+    await createSession({ name: name.trim(), email: email.toLowerCase() });
+    redirect("/home");
 }
 
 export async function login(prevState: AuthState, formData: FormData): Promise<AuthState> {

@@ -1,4 +1,4 @@
-import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 const s3 = new S3Client({
@@ -22,4 +22,12 @@ export async function createDownloadUrl(key: string, filename: string) {
     ResponseContentDisposition: `attachment; filename="${filename.replace(/"/g, "")}"`,
   });
   return getSignedUrl(s3, command, { expiresIn: 60 * 60 * 24 * 7 }); // 7 days = SigV4 max
+}
+
+export async function deleteFile(key: string) {
+  const command = new DeleteObjectCommand({
+    Bucket: BUCKET,
+    Key: key,
+  });
+  await s3.send(command); // No-op if the object is already gone.
 }
