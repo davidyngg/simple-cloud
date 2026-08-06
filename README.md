@@ -1,5 +1,27 @@
 # Simple Cloud Service Web Application
 
+## Setup
+1. Install [Node.js](https://nodejs.org/en/download)
+2. Run in terminal:
+
+    ```
+    npm install -g pnpm
+    cd webpage
+    ```
+4. Create .env.local and configure AWS credentials:
+
+    ```
+    AWS_REGION=
+    DYNAMO_USERS_TABLE=
+    SESSION_SECRET=
+    S3_BUCKET_NAME=
+    SES_FROM_EMAIL=
+    ```
+5. Run the server for the webpage:
+
+    `npm run dev`
+
+
 ## References
 - https://nextjs.org/learn/dashboard-app/getting-started
 - https://neumorphism.io/#783a3a
