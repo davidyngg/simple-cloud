@@ -33,7 +33,7 @@ export async function createSession(user: UserPublic) {
 
     cookieStore.set('session', session, {
         httpOnly: true,
-        secure: true,
+        secure: false,
         sameSite: "lax",
         path: "/",
         maxAge: SESSION_MAX_AGE,
